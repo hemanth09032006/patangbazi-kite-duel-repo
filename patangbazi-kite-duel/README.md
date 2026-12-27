@@ -2,7 +2,7 @@
 
 > An authentic, challenging 2D Indian kite-fighting game celebrating **Bhogi, Makara Sankranti & Kanuma** in the Telugu states—featuring animated rooftop kite flyers, angry neighbor reactions when you cut their kite, real wind drift, live altitude tracking, bird-flock thread hazards, Nadaswaram & Dappu synthesized audio, and 8 progressive levels with unlockable traditional kites.
 
-**Live Playable Link:** `[Insert your deployed GitHub Pages / Vercel / Netlify URL here]`
+**Live Playable Link:** `[(https://patangbazi-kite-duel-repo.onrender.com/)]`
 
 ---
 
