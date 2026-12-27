@@ -64,4 +64,7 @@ Deploy in 2 minutes via **GitHub Pages** (`Settings → Pages → Deploy from ma
 ---
 
 ## 6. Screenshots & Credits
-Add 2–3 screenshots inside `docs/screenshots/`. All audio and character/skyline animations are procedurally crafted with Web Audio API and HTML5 Canvas 2D; kite artwork is bundled in `assets/kites/`. Released under the [MIT License](LICENSE).
+## Screenshots
+![Menu](docs/screenshots/screen1.png)
+![Gameplay](docs/screenshots/screen2.png)
+![Result](docs/screenshots/screen3.png). All audio and character/skyline animations are procedurally crafted with Web Audio API and HTML5 Canvas 2D; kite artwork is bundled in `assets/kites/`. Released under the [MIT License](LICENSE).
