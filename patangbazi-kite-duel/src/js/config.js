@@ -1,0 +1,323 @@
+// Authentic Indian Patang specs, 8 challenging Telugu Sankranti levels & festive dialogue
+
+export const KITES = [
+  {
+    id: 'tukkal',
+    name: 'Tukkal',
+    unlockLevel: 1,
+    sizeLabel: '55 cm · Light Paper',
+    threadLabel: 'Cotton Saddi',
+    controlLabel: 'Steady',
+    windHandling: 'Light Breeze',
+    primary: '#f97316',
+    secondary: '#fde047',
+    accent: '#991b1b',
+    motif: 'diamond',
+    image: 'assets/kites/tukkal.jpg',
+    speedMult: 1.0,
+    cutMult: 0.98,
+    threadArmor: 0.96,
+    windStability: 0.88
+  },
+  {
+    id: 'chil',
+    name: 'Chil',
+    unlockLevel: 2,
+    sizeLabel: '62 cm · Wide Wing',
+    threadLabel: 'Waxed Manja',
+    controlLabel: 'Agile',
+    windHandling: 'Strong Lift',
+    primary: '#0ea5e9',
+    secondary: '#2dd4bf',
+    accent: '#1e3a8a',
+    motif: 'wing',
+    image: 'assets/kites/chil.jpg',
+    speedMult: 1.12,
+    cutMult: 1.1,
+    threadArmor: 1.1,
+    windStability: 1.04
+  },
+  {
+    id: 'addhi',
+    name: 'Addhi',
+    unlockLevel: 3,
+    sizeLabel: '68 cm · Fighter Frame',
+    threadLabel: 'Bareilly Manja',
+    controlLabel: 'Sharp',
+    windHandling: 'Crosswind Pro',
+    primary: '#dc2626',
+    secondary: '#fbbf24',
+    accent: '#7f1d1d',
+    motif: 'split',
+    image: 'assets/kites/addhi.jpg',
+    speedMult: 1.18,
+    cutMult: 1.24,
+    threadArmor: 1.22,
+    windStability: 1.12
+  },
+  {
+    id: 'pauna',
+    name: 'Pauna',
+    unlockLevel: 4,
+    sizeLabel: '78 cm · Competition',
+    threadLabel: 'Heavy Manja',
+    controlLabel: 'Powerful',
+    windHandling: 'High Altitude',
+    primary: '#7c2d12',
+    secondary: '#fde047',
+    accent: '#1e1b4b',
+    motif: 'royal',
+    image: 'assets/kites/pauna.jpg',
+    speedMult: 1.1,
+    cutMult: 1.38,
+    threadArmor: 1.38,
+    windStability: 1.24
+  }
+];
+
+export const LEVELS = [
+  {
+    level: 1,
+    name: 'Bhogi Morning',
+    shortName: 'Bhogi',
+    skyIndex: 0,
+    bhogiFire: true,
+    targetCuts: 3,
+    targetHeight: 115,
+    windMin: 42,
+    windMax: 68,
+    birdInterval: 10.5,
+    maxBirds: 1,
+    rivals: ['scout', 'scout', 'drifter'],
+    unlocksKite: 'chil',
+    summary: 'Cut 3 neighbor kites & reach 115 m above the Bhogi morning terrace.'
+  },
+  {
+    level: 2,
+    name: 'Meda Terrace',
+    shortName: 'Terrace',
+    skyIndex: 0,
+    bhogiFire: false,
+    targetCuts: 4,
+    targetHeight: 138,
+    windMin: 58,
+    windMax: 88,
+    birdInterval: 8.5,
+    maxBirds: 1,
+    rivals: ['scout', 'striker', 'drifter', 'scout'],
+    unlocksKite: 'addhi',
+    summary: 'Cut 4 kites & reach 138 m while dodging incoming bird flocks.'
+  },
+  {
+    level: 3,
+    name: 'Bazar Street',
+    shortName: 'Bazar',
+    skyIndex: 1,
+    bhogiFire: false,
+    targetCuts: 5,
+    targetHeight: 155,
+    windMin: 70,
+    windMax: 105,
+    birdInterval: 7.5,
+    maxBirds: 1,
+    rivals: ['striker', 'drifter', 'striker', 'scout', 'drifter'],
+    unlocksKite: 'pauna',
+    summary: 'Cut 5 fighter kites in brisk midday crosswinds (155 m height).'
+  },
+  {
+    level: 4,
+    name: 'Noon Gusts',
+    shortName: 'Noon',
+    skyIndex: 1,
+    bhogiFire: false,
+    targetCuts: 6,
+    targetHeight: 170,
+    windMin: 82,
+    windMax: 122,
+    birdInterval: 6.8,
+    maxBirds: 2,
+    rivals: ['striker', 'striker', 'drifter', 'champion', 'scout', 'drifter'],
+    unlocksKite: null,
+    summary: 'Strong midday gusts, twin bird flocks & your first Champion kite!'
+  },
+  {
+    level: 5,
+    name: 'Gali Rivals',
+    shortName: 'Rivals',
+    skyIndex: 2,
+    bhogiFire: false,
+    targetCuts: 6,
+    targetHeight: 185,
+    windMin: 90,
+    windMax: 132,
+    birdInterval: 6.2,
+    maxBirds: 2,
+    rivals: ['striker', 'champion', 'striker', 'drifter', 'striker', 'drifter'],
+    unlocksKite: null,
+    summary: 'Aggressive rooftop neighbors counter-pull hard! Cut 6 & hit 185 m.'
+  },
+  {
+    level: 6,
+    name: 'Sandhya Pech',
+    shortName: 'Sandhya',
+    skyIndex: 2,
+    bhogiFire: false,
+    targetCuts: 7,
+    targetHeight: 200,
+    windMin: 98,
+    windMax: 142,
+    birdInterval: 5.6,
+    maxBirds: 2,
+    rivals: ['champion', 'striker', 'striker', 'drifter', 'striker', 'drifter', 'striker'],
+    unlocksKite: null,
+    summary: 'Sunset winds roar across the rooftops. Cut 7 kites & reach 200 m.'
+  },
+  {
+    level: 7,
+    name: 'Kanuma Clash',
+    shortName: 'Kanuma',
+    skyIndex: 3,
+    bhogiFire: false,
+    targetCuts: 8,
+    targetHeight: 215,
+    windMin: 105,
+    windMax: 152,
+    birdInterval: 5.2,
+    maxBirds: 2,
+    rivals: ['champion', 'champion', 'striker', 'striker', 'drifter', 'striker', 'drifter', 'striker'],
+    unlocksKite: null,
+    summary: 'Kanuma twilight duel: 2 Champion kites & fierce evening crosswinds.'
+  },
+  {
+    level: 8,
+    name: 'Sankranti Finale',
+    shortName: 'Finale',
+    skyIndex: 3,
+    bhogiFire: false,
+    targetCuts: 9,
+    targetHeight: 228,
+    windMin: 112,
+    windMax: 165,
+    birdInterval: 4.8,
+    maxBirds: 2,
+    rivals: ['champion', 'champion', 'champion', 'striker', 'striker', 'striker', 'drifter', 'striker', 'drifter'],
+    unlocksKite: null,
+    summary: 'Grand Sankranti Championship: defeat 3 Champions & 6 elite flyers!'
+  }
+];
+
+export const ANGRY_QUIPS = [
+  'Ayyo! Na patang!',
+  'Chusko ra!',
+  'Arere! Cut chesava!',
+  'Malli chuddam!',
+  'Orey! Na manja!'
+];
+
+export const SKY_THEMES = [
+  {
+    name: 'Bhogi Morning',
+    top: [28, 76, 182],
+    mid: [94, 170, 248],
+    horizon: [254, 232, 168],
+    sunColor: '#fef9c3',
+    sunY: 0.24,
+    stars: 0,
+    lanterns: false,
+    windowGlow: 0,
+    roofBack: [44, 62, 98],
+    roofFront: [34, 46, 72]
+  },
+  {
+    name: 'Midday',
+    top: [3, 105, 161],
+    mid: [56, 189, 248],
+    horizon: [224, 242, 254],
+    sunColor: '#ffffff',
+    sunY: 0.14,
+    stars: 0,
+    lanterns: false,
+    windowGlow: 0,
+    roofBack: [48, 76, 112],
+    roofFront: [32, 48, 74]
+  },
+  {
+    name: 'Sandhya Sunset',
+    top: [68, 24, 128],
+    mid: [219, 39, 119],
+    horizon: [251, 146, 60],
+    sunColor: '#fde047',
+    sunY: 0.58,
+    stars: 0.28,
+    lanterns: false,
+    windowGlow: 0.78,
+    roofBack: [44, 22, 60],
+    roofFront: [28, 18, 40]
+  },
+  {
+    name: 'Sankranti Night',
+    top: [4, 10, 30],
+    mid: [28, 26, 78],
+    horizon: [67, 56, 168],
+    sunColor: '#e2e8f0',
+    sunY: 0.18,
+    stars: 0.96,
+    lanterns: true,
+    windowGlow: 1.0,
+    roofBack: [16, 18, 42],
+    roofFront: [14, 16, 32]
+  }
+];
+
+export const RIVAL_TYPES = {
+  scout: {
+    label: 'Neighbor',
+    primary: '#10b981',
+    secondary: '#fef08a',
+    accent: '#064e3b',
+    size: 22,
+    speed: 158,
+    basePower: 48,
+    clashResist: 1.15,
+    hp: 1,
+    points: 100
+  },
+  striker: {
+    label: 'Gali Fighter',
+    primary: '#ec4899',
+    secondary: '#fbcfe8',
+    accent: '#831843',
+    size: 24,
+    speed: 205,
+    basePower: 66,
+    clashResist: 1.38,
+    hp: 1,
+    points: 175
+  },
+  drifter: {
+    label: 'High Flyer',
+    primary: '#8b5cf6',
+    secondary: '#ddd6fe',
+    accent: '#3b0764',
+    size: 23,
+    speed: 152,
+    basePower: 56,
+    clashResist: 1.22,
+    hp: 1,
+    points: 140
+  },
+  champion: {
+    label: 'Champion Patang',
+    primary: '#f59e0b',
+    secondary: '#fef3c7',
+    accent: '#78350f',
+    size: 32,
+    speed: 192,
+    basePower: 76,
+    clashResist: 1.65,
+    hp: 2,
+    points: 400
+  }
+};
+
+export const PROGRESS_KEY = 'sankranti_patangbazi_progress_v4';

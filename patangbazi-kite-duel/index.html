@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Patangbazi: Telugu Sankranti Kite Duel</title>
+  <link rel="stylesheet" href="src/css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Sankranti Patangbazi Kite Duel Game Canvas"></canvas>
+
+    <!-- Top HUD -->
+    <div class="hud-top">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">Level</span>
+          <span id="hud-level">L1 · Bhogi Morning</span>
+        </div>
+        <div class="hud-pill" title="Current Kite Altitude">
+          <span class="hud-label">Height</span>
+          <span class="hud-value height-val" id="hud-height">60 m</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill" title="Spare Kites">
+          <span class="hud-label">Kites</span>
+          <span class="lives-row" id="hud-lives">
+            <span class="life-kite"></span>
+            <span class="life-kite"></span>
+            <span class="life-kite"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill" title="Wind Direction &amp; Speed — Your kite naturally drifts with the wind">
+          <span class="wind-arrow" id="hud-wind-arrow">➜</span>
+          <span id="hud-wind-text">East 15 km/h</span>
+        </div>
+        <button class="icon-btn" id="btn-help" type="button" title="How to Play" aria-label="How to Play">?</button>
+        <button class="icon-btn" id="btn-mute" type="button" title="Toggle Sound (M)" aria-label="Mute audio">🔊</button>
+        <button class="icon-btn" id="btn-pause" type="button" title="Pause (P)" aria-label="Pause game">⏸</button>
+      </div>
+    </div>
+
+    <!-- Live Level Objective & Bird / Wind Alerts -->
+    <div class="banner-stack">
+      <div class="goal-pill" id="goal-pill">Goal: Cut 0/3 · Reach 115m Height</div>
+      <div class="alert-banner" id="alert-banner">BIRDS COMING — DUCK DOWN!</div>
+    </div>
+
+    <!-- Bottom Thread Health & Touch Controls -->
+    <div class="hud-bottom">
+      <button class="touch-btn dheel" id="btn-dheel" type="button">
+        Dheel
+        <span class="sub">Release · Climb</span>
+      </button>
+
+      <div class="meter-card">
+        <div class="meter-header">
+          <span>Thread Health: <strong id="thread-pct">100%</strong></span>
+          <span class="stance-tag" id="stance-tag">GLIDING</span>
+        </div>
+        <div class="bar-track" title="Duck below bird flocks and release Dheel if out-pulled to protect your thread">
+          <div class="bar-fill" id="thread-fill"></div>
+        </div>
+        <div class="tension-row">
+          <span>Pull Tension</span>
+          <div class="tension-track"><div class="tension-fill" id="tension-fill"></div></div>
+        </div>
+      </div>
+
+      <button class="touch-btn kheench" id="btn-kheench" type="button">
+        Kheench
+        <span class="sub">Pull · Cut</span>
+      </button>
+    </div>
+
+    <!-- Main Menu: 8 Progressive Telugu Sankranti Levels & Real Kite Selector -->
+    <div class="overlay" id="menu-overlay">
+      <div class="card">
+        <div class="festival-pill">Bhogi · Makara Sankranti · Kanuma</div>
+        <h1>Patangbazi: Sankranti Duel</h1>
+        <p class="lead">
+          Stand on your decorated terrace beside rival neighbors, battle strong crosswinds, duck below bird flocks to save your thread, and unlock traditional kites across 8 challenging levels.
+        </p>
+
+        <div class="section-label">1. Select Level (8 Festival Stages — Clear Each to Unlock Next)</div>
+        <div class="level-grid" id="level-grid"></div>
+        <div class="level-brief">
+          <span id="level-brief-text">Level 1 (Bhogi Morning): Cut 3 neighbor kites &amp; reach 115 m.</span>
+          <span class="tag" id="level-brief-reward">Unlocks: Chil Kite</span>
+        </div>
+
+        <div class="section-label">2. Select Your Patang</div>
+        <div class="kite-grid" id="kite-grid"></div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <strong>Fly &amp; Duck Below Birds</strong>
+            Mouse / Touch drag or WASD / Arrow Keys
+          </div>
+          <div class="control-item">
+            <strong>Wind Drift &amp; Height</strong>
+            Kite drifts with wind; hold Dheel (Right Click / Shift) to climb higher
+          </div>
+          <div class="control-item">
+            <strong>Hard Pech Duels</strong>
+            Cross strings &amp; time Kheench (Left Click / Space); rivals counter-pull!
+          </div>
+          <div class="control-item">
+            <strong>Terrace Rivals</strong>
+            Watch your hands tug the manja &amp; neighbors glare angrily when cut!
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-start" type="button">Fly Kite</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div class="overlay hidden" id="pause-overlay">
+      <div class="card">
+        <div class="festival-pill">Paused</div>
+        <h2>Terrace Break</h2>
+        <p class="lead">Your firki spool is locked in place. Resume whenever you're ready.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-resume" type="button">Resume</button>
+          <button class="btn btn-secondary" id="btn-restart-pause" type="button">Restart Level</button>
+          <button class="btn btn-secondary" id="btn-menu-pause" type="button">Level Select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div class="overlay hidden" id="help-overlay">
+      <div class="card">
+        <div class="festival-pill">Sankranti Kite Guide</div>
+        <h2>How to Master Patangbazi</h2>
+        <ul class="guide-list">
+          <li><strong>Follow the Wind:</strong> Strong gusts carry your kite downwind. Hold <em>Dheel</em> (Right Click / Shift) to let the breeze lift your kite higher and reach each level's target <strong>Height (m)</strong>.</li>
+          <li><strong>Duck Below Bird Flocks:</strong> Red corridors warn of incoming birds—drop lower than their path or they will tear through your <strong>Thread Health</strong>.</li>
+          <li><strong>Beat Rival Counter-Pulls:</strong> Neighbor flyers actively tug back during a <em>pech</em>! Time your <em>Kheench</em> pulls (without overheating) to slice their line and watch them glare angrily from the next rooftop!</li>
+          <li><strong>Unlock All 8 Levels &amp; 4 Kites:</strong> Clear each stage to unlock the <em>Chil</em>, <em>Addhi</em>, and <em>Pauna</em> kites and face the Kanuma &amp; Sankranti Champions.</li>
+        </ul>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-close-help" type="button">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete Overlay -->
+    <div class="overlay hidden" id="levelclear-overlay">
+      <div class="card">
+        <div class="festival-pill">Sankranti Victory</div>
+        <h2 id="lc-title">Level 1 Cleared!</h2>
+
+        <div class="unlock-box" id="unlock-box">
+          <img id="unlock-img" src="" alt="Unlocked kite" />
+          <div>
+            <h3 id="unlock-name">New Kite Unlocked!</h3>
+            <p id="unlock-desc">Stronger bamboo frame and sharper manja ready for the next level.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" id="lc-score">0</div><div class="lbl">Total Score</div></div>
+          <div class="stat-box"><div class="num" id="lc-height">0 m</div><div class="lbl">Peak Height</div></div>
+          <div class="stat-box"><div class="num" id="lc-cuts">0</div><div class="lbl">Kites Cut</div></div>
+          <div class="stat-box"><div class="num" id="lc-thread">100%</div><div class="lbl">Thread Left</div></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-next-level" type="button">Next Level</button>
+          <button class="btn btn-secondary" id="btn-menu-win" type="button">Kite &amp; Level Select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay hidden" id="gameover-overlay">
+      <div class="card">
+        <div class="festival-pill">All Kites Lost</div>
+        <h2>Thread Snapped!</h2>
+        <p class="lead">Time your Kheench pulls carefully, duck below bird flocks, and release Dheel when rivals counter-pull.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" id="go-score">0</div><div class="lbl">Score</div></div>
+          <div class="stat-box"><div class="num" id="go-best">0</div><div class="lbl">Best Score</div></div>
+          <div class="stat-box"><div class="num" id="go-height">0 m</div><div class="lbl">Peak Height</div></div>
+          <div class="stat-box"><div class="num" id="go-cuts">0</div><div class="lbl">Kites Cut</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-play-again" type="button">Retry Level</button>
+          <button class="btn btn-secondary" id="btn-change-kite" type="button">Change Kite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
